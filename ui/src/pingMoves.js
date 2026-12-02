@@ -1,0 +1,3 @@
+export const moves={swim:['Плыви',5500],jump:['Прыгни',1700],wave:['Дай плавник',2400],bubble:['Лопни пузырь',2200],roll:['Сальто',1850],dive:['Нырни',2700],race:['Наперегонки',3400],peek:['Ку-ку',1700],surf:['На гребне',4200],tailwalk:['Танец на хвосте',3000]};
+// Shuffle a bag rather than spin a roulette: every trick appears before a repeat.
+export function nextMove(bag,last,random=Math.random){if(!bag.length){bag.push(...Object.keys(moves));for(let i=bag.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}if(bag.at(-1)===last)[bag[0],bag[bag.length-1]]=[bag.at(-1),bag[0]];}return bag.pop();}

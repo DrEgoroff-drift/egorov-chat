@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Egorov Chat — Петля</title>
+<style>#ribbon{animation:bend 6.4s ease-in-out infinite}.ribbon{animation:weave 6.4s cubic-bezier(.42,0,.52,1) infinite}.runner{animation:trace 3.2s linear infinite}.ribbon-aura{animation:aura 3.2s ease-in-out infinite}.glint{animation:glint 3.2s ease-in-out infinite}.ribbon-dust{transform-box:fill-box;transform-origin:center;animation:dust 3.2s ease-out infinite}
+    @keyframes bend{0%,100%{d:path('M64 64C53 50 46 44 37 44C27 44 20 54 23 65C25 76 33 83 42 81C51 79 57 73 64 64C74 51 83 43 92 45C102 47 110 54 107 65C104 76 97 83 88 81C78 79 72 75 64 64Z')}29%{d:path('M64 64C54 53 48 46 37 44C24 42 18 52 20 63C23 77 34 81 43 80C52 78 57 73 64 64C74 51 84 47 94 48C108 49 113 59 109 69C106 78 98 84 87 80C77 77 72 75 64 64Z')}63%{d:path('M64 64C55 47 45 39 36 41C26 42 21 56 23 67C26 78 35 85 43 82C52 79 57 73 64 64C74 51 82 39 92 41C104 43 109 53 107 67C105 79 97 87 87 83C77 79 72 75 64 64Z')}84%{d:path('M64 64C54 53 48 46 37 44C24 42 18 52 20 63C23 77 34 81 43 80C52 78 57 73 64 64C74 51 84 47 94 48C108 49 113 59 109 69C106 78 98 84 87 80C77 77 72 75 64 64Z')}}
+    @keyframes weave{0%,100%{transform:translateY(1px) rotate(-8deg) scale(1.02,.99)}23%{transform:translate(-2px,-2px) rotate(10deg) scale(.95,1.05)}47%{transform:translate(2px,-1px) rotate(16deg) scale(1.04,.96)}68%{transform:translate(2px,2px) rotate(-4deg) scale(1.03,.94)}83%{transform:translateY(-2px) rotate(-12deg) scale(.98,1.03)}}
+    @keyframes trace{50%{stroke-dashoffset:-64}to{stroke-dashoffset:-114}}
+    @keyframes glint{0%,50%,69%,100%{opacity:0}59%{opacity:.76}}
+    @keyframes aura{18%{opacity:.29}59%{opacity:.42}81%{opacity:.24}}
+    @keyframes dust{0%,52%{opacity:0;transform:scale(.72)}64%{opacity:.68}94%,100%{opacity:0;transform:scale(1.24)}}
+  .breathe { transform-box: view-box; transform-origin: 64px 64px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><linearGradient id="ribbon-color" x1="25" y1="83" x2="100" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#9770ee"/><stop offset=".32" stop-color="#cab0ff"/><stop offset=".52" stop-color="#eddaff"/><stop offset=".73" stop-color="#a39cfa"/><stop offset="1" stop-color="#c1cbff"/></linearGradient>
+    <linearGradient id="highlight" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#9ff9e1"/><stop offset=".53" stop-color="#e8fff8"/><stop offset="1" stop-color="#ffdcfa"/></linearGradient>
+    <filter id="soft" x="-25%" y="-60%" width="150%" height="220%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <path id="ribbon" d="M64 64C53 50 46 44 37 44C27 44 20 54 23 65C25 76 33 83 42 81C51 79 57 73 64 64C74 51 83 43 92 45C102 47 110 54 107 65C104 76 97 83 88 81C78 79 72 75 64 64Z" pathLength="100"/>
+    <mask id="under" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect width="128" height="128" fill="white"/><path d="M56 74Q64 63 73 54" fill="none" stroke="black" stroke-width="15" stroke-linecap="round"/></mask></defs>
+<g class="breathe ribbon"><g transform="rotate(-24 64 64)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#ribbon" stroke="#ad7cff" stroke-width="13" opacity=".22" filter="url(#soft)" class="ribbon-aura"/>
+      <g mask="url(#under)"><use href="#ribbon" stroke="url(#ribbon-color)" stroke-width="9.4"/><use href="#ribbon" stroke="url(#highlight)" stroke-width="3.3" stroke-dasharray="11 89" stroke-dashoffset="-14" class="runner"/></g>
+      <path d="M54 76Q64 66 74 53" stroke="url(#ribbon-color)" stroke-width="9.4"/>
+      <path d="M54 76Q64 66 74 53" stroke="#edfffc" stroke-width="3.1" class="glint" opacity="0"/>
+    </g></g>
+    <g opacity="0" class="ribbon-dust"><circle class="dust" cx="34" cy="87" r="1.55" fill="#aef8e1"/><circle class="dust" cx="29" cy="94" r="0.9" fill="#d4c6ff"/><circle class="dust" cx="41" cy="91" r="0.85" fill="#cbb1f9"/><circle class="dust" cx="95" cy="39" r="1.8" fill="#aef8e1"/><circle class="dust" cx="100" cy="31" r="0.9" fill="#d4c6ff"/><circle class="dust" cx="104" cy="40" r="0.75" fill="#cbb1f9"/></g>
+</svg>

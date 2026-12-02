@@ -1,0 +1,35 @@
+{
+  "name": "egorov-chat",
+  "version": "0.1.13",
+  "private": true,
+  "description": "Интерфейс Egorov AI для уже установленного Pi",
+  "main": "src/main.js",
+  "bin": {
+    "egorov-chat": "bin/egorov-chat.js"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/egorov.ts"
+    ]
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "test": "node --test tests/*.test.js",
+    "test:ui": "node ui/scripts/test-isolated.mjs",
+    "build": "npm --prefix ui run build",
+    "pack-friend": "zsh scripts/pack-friend.sh",
+    "build:pet-capture": "mkdir -p dist/pet-native && clang -mmacosx-version-min=12.0 -fobjc-arc -framework Cocoa -framework CoreGraphics -weak_framework ScreenCaptureKit scripts/macos/ping-window-shot.m -o dist/pet-native/ping-window-shot && codesign --force --sign - dist/pet-native/ping-window-shot",
+    "pack:mac": "bash scripts/macos/pack.sh"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^39.8.10",
+    "electron-builder": "26.18.0"
+  }
+}

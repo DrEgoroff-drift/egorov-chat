@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import { connect } from './ui-cdp.mjs';
+const c = await connect(9347), dir='/tmp/egorov-window-audit';
+await fs.mkdir(dir,{recursive:true});
+const wait=async expression=>{for(let i=0;i<120;i++){try{if(await c.evaluate(expression))return;}catch{}await new Promise(r=>setTimeout(r,100));}throw Error(expression);};
+const shot=async name=>{const s=await c.call('Page.captureScreenshot',{format:'png'});await fs.writeFile(`${dir}/${name}.png`,Buffer.from(s.data,'base64'));};
+try {
+ await c.call('Emulation.setDeviceMetricsOverride',{width:1342,height:824,deviceScaleFactor:1,mobile:false});
+ await wait(`!!document.querySelector('[data-testid=text-input]') && !document.querySelector('[aria-label="Модель Pi"]')?.disabled`);
+ assert.equal(await c.evaluate(`document.body.textContent.includes('watch is not a function')`),false);
+ const metrics=await c.evaluate(`Object.fromEntries(['.pi-titlebar','.pi-wordmark','[data-pi-sidebar]','.pi-compact-header','[data-testid=composer-surface]','[data-testid=text-input]'].map(s=>{const e=document.querySelector(s),r=e.getBoundingClientRect(),c=getComputedStyle(e);return[s,{x:r.x,y:r.y,width:r.width,height:r.height,background:c.backgroundColor,font:c.fontSize,padding:c.padding}]}))`);
+ assert.equal(metrics['.pi-titlebar'].height,64);assert.equal(metrics['[data-pi-sidebar]'].y,0);assert.equal(await c.evaluate(`!!document.querySelector('.pi-rail')`),false);assert.equal(metrics['[data-pi-sidebar]'].width,331);assert.equal(metrics['.pi-compact-header'].height,0);
+ assert.equal(metrics['[data-testid=composer-surface]'].width,714);assert.equal(metrics['[data-testid=text-input]'].font,'14px');assert.equal(metrics['[data-testid=text-input]'].padding,'0px 3px');
+ await shot('ready');
+ await c.evaluate(`(()=>{const e=document.querySelector('[data-testid=text-input]');Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,'Проверь интерфейс и сохрани отдельный ответ.');e.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+ await wait(`!document.querySelector('[data-testid=send-button]').disabled`);
+ await c.evaluate(`document.querySelector('[data-testid=send-button]').click()`);
+ await wait(`document.body.textContent.includes('LIVE_ALPHA_123') && !!document.querySelector('.pi-avatar[data-state=thinking]')`);
+ await shot('thinking');
+ await c.evaluate(`document.querySelector('.pi-outline-button').click()`);
+ await wait(`!!document.querySelector('.pt-panel')`);
+ await shot('tasks');
+ await c.evaluate(`document.querySelector('.pi-outline-button').click()`);
+ await c.call('Emulation.setDeviceMetricsOverride',{width:900,height:700,deviceScaleFactor:1,mobile:false});
+ await new Promise(r=>setTimeout(r,500));
+ assert.equal(await c.evaluate(`document.documentElement.scrollWidth <= innerWidth`),true);
+ const box=await c.evaluate(`(()=>{const r=document.querySelector('[data-testid=composer-surface]').getBoundingClientRect();return {right:r.right,left:r.left,bottom:r.bottom}})()`);
+ assert(box.left>=0&&box.right<=900&&box.bottom<=700);await shot('narrow');
+ await c.evaluate(`window.piDesktop.request({type:'fixture_finish'},'11111111-1111-4111-8111-111111111111')`);
+ await wait(`!!document.querySelector('.pi-avatar[data-state=ready]')`);
+ await fs.writeFile(`${dir}/result.json`,JSON.stringify({ok:true,metrics,narrow:box,checks:['startup regression','reference geometry','draft subscription','send and live avatar','tasks','900px overflow','settled avatar']},null,2));
+ console.log('PASS window geometry, startup, draft, live/settled avatar, tasks, narrow layout');
+} catch(error) {await shot('failure');throw error;} finally {c.close();}

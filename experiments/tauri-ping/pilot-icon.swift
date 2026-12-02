@@ -1,0 +1,4 @@
+// Brand icon with a high contrast T badge to distinguish the pilot in Finder and Dock.
+import AppKit
+let args=CommandLine.arguments, input=NSImage(contentsOfFile:args[1])!, out=URL(fileURLWithPath:args[2])
+let im=NSImage(size:NSSize(width:1024,height:1024));im.lockFocus();input.draw(in:NSRect(x:0,y:0,width:1024,height:1024));let box=NSRect(x:626,y:99,width:284,height:284);NSColor(calibratedRed:0.06,green:0.18,blue:0.21,alpha:1).setFill();NSBezierPath(roundedRect:box,xRadius:64,yRadius:64).fill();NSColor(calibratedRed:0.42,green:0.95,blue:0.86,alpha:1).setFill();NSBezierPath(rect:NSRect(x:680,y:290,width:176,height:39)).fill();NSBezierPath(rect:NSRect(x:746,y:154,width:44,height:151)).fill();im.unlockFocus();let data=NSBitmapImageRep(data:im.tiffRepresentation!)!.representation(using:.png,properties:[:])!;try data.write(to:out)

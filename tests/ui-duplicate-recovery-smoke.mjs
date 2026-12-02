@@ -1,0 +1,48 @@
+// Disposable automation-preview.cjs only; never prompts a real model.
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {connect} from './ui-cdp.mjs';
+const c=await connect(Number(process.env.PI_TEST_CDP || 9357));
+const A='11111111-1111-4111-8111-111111111111',B='22222222-2222-4222-8222-222222222222';
+const out=process.env.PI_TEST_OUT || '/tmp/egorov-repair-20261116';
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const wait=async exp=>{for(let n=0;n<100;n++){if(await c.evaluate(exp))return;await sleep(100);}throw Error(exp);};
+const req=(command,id=A)=>c.evaluate(`window.piDesktop.request(${JSON.stringify(command)},${JSON.stringify(id)})`);
+const nav=async id=>{await c.evaluate(`document.querySelector('a[href="/c/${id}"]').click()`);await wait(`location.pathname==='/c/${id}'`);};
+const click=async selector=>{const p=await c.evaluate(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});if(!e||e.disabled)throw Error('Unavailable control');const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()`);for(const type of ['mousePressed','mouseReleased'])await c.call('Input.dispatchMouseEvent',{type,...p,button:'left',clickCount:1});};
+const report={checks:[]};
+try {
+ assert.match(await c.evaluate('window.piDesktop.getWorkspace()'),/egorov-automation-ui-/);
+ await wait(`document.querySelector('[data-testid=text-input]') && document.querySelector('.pi-title-button')?.textContent==='TEST A'`);
+ await click('[data-testid=text-input]');await c.call('Input.insertText',{text:'DUPLICATE_REGRESSION'});
+ await wait(`!document.querySelector('[data-testid=send-button]').disabled`);await click('[data-testid=send-button]');
+ await wait(`document.querySelector('.pi-activity-live') && document.querySelector('[data-pi-chat]').textContent.includes('LIVE_ALPHA_123')`);
+ await sleep(250);
+ const before=(await req({type:'fixture_audit'})).lists;
+ for(let i=0;i<25;i++) await req({type:'fixture_emit',record:{type:'message_update',assistantMessageEvent:{type:'text_delta',delta:'.'}}});
+ await sleep(400);
+ const after=(await req({type:'fixture_audit'})).lists;
+ assert.equal(after,before,'token bursts must not rescan the session catalog');
+ report.checks.push('25 SSE updates cause zero history rescans');
+ const answer='LIVE_ALPHA_123'+'.'.repeat(25);
+ await req({type:'fixture_display',text:answer});
+ await req({type:'fixture_emit',record:{type:'message_end',message:{role:'assistant',content:[{type:'text',text:answer}]}}});
+ await nav(B);await nav(A);
+ await wait(`!!document.querySelector('.pi-activity-live')`);
+ const count=`Array.from(document.querySelectorAll('.pi-message[data-side=user]')).filter(e=>e.textContent.includes('DUPLICATE_REGRESSION')).length`;
+ assert.equal(await c.evaluate(count),1,'saved and optimistic user must reconcile');
+ assert.equal(await c.evaluate(`Array.from(document.querySelectorAll('.pi-message[data-side=assistant]')).filter(e=>e.textContent.includes('LIVE_ALPHA_123')).length`),1);
+ report.checks.push('A → B → A: one user and one response despite saved partial history');
+ await c.call('Page.reload');await wait(`!!document.querySelector('.pi-activity-live')`);assert.equal(await c.evaluate(count),1);
+ assert.equal(await c.evaluate(`!!document.querySelector('iframe[src$="silence.mp3"]')`),false);
+ assert.equal(await c.evaluate(`/librechat/i.test(document.body.innerText)`),false);
+ const manifest=await c.evaluate(`fetch('/manifest.webmanifest').then(r=>r.json())`);assert.equal(manifest.name,'Egorov AI');
+ report.checks.push('reload restores one live turn; Egorov AI branding; no blocked audio iframe');
+ await req({type:'fixture_final_text',text:'FINAL_RECOVERED'});await req({type:'fixture_finish'});
+ await wait(`!document.querySelector('.pi-activity-live') && document.querySelector('[data-pi-chat]').textContent.includes('FINAL_RECOVERED')`);
+ assert.equal(await c.evaluate(count),1);
+ assert.equal((await req({type:'fixture_counts'}))[A],1);
+ report.checks.push('canonical final replaces live state; exactly one prompt');
+ const {data}=await c.call('Page.captureScreenshot',{format:'png'});await fs.writeFile(`${out}/duplicate-recovery.png`,Buffer.from(data,'base64'));
+ report.ok=true;console.log('PASS',report);
+} catch(error){report.error=error.message;throw error;}finally{await fs.writeFile(`${out}/duplicate-recovery.json`,JSON.stringify(report,null,2));c.close();}

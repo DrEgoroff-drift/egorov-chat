@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Egorov Chat — Орбита</title>
+
+<defs><radialGradient id="air"><stop stop-color="#32eab2" stop-opacity=".32"/><stop offset=".54" stop-color="#3dfdd3" stop-opacity=".18"/><stop offset="1" stop-color="#439eff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gel" cx="30%" cy="22%" r="87%"><stop stop-color="#c9ffeb"/><stop offset=".23" stop-color="#7cf6cf"/><stop offset=".47" stop-color="#35d1b4"/><stop offset=".79" stop-color="#169f9d"/><stop offset="1" stop-color="#0b586f"/></radialGradient>
+    <radialGradient id="hot"><stop stop-color="#f6fff1" stop-opacity=".96"/><stop offset=".28" stop-color="#baffdb" stop-opacity=".68"/><stop offset=".66" stop-color="#4deeee" stop-opacity=".19"/><stop offset="1" stop-color="#53ffe7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cool"><stop stop-color="#b4b9ff" stop-opacity=".85"/><stop offset=".46" stop-color="#739aff" stop-opacity=".44"/><stop offset="1" stop-color="#3eaaff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="jet1" x1="86" y1="19" x2="106" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#96ffe4" stop-opacity="0"/><stop offset="1" stop-color="#b8fff1" stop-opacity=".87"/></linearGradient>
+    <linearGradient id="jet2" x1="28" y1="107" x2="20" y2="95" gradientUnits="userSpaceOnUse"><stop stop-color="#a9baff" stop-opacity="0"/><stop offset="1" stop-color="#c1ecff" stop-opacity=".72"/></linearGradient>
+    <clipPath id="liquid"><path class="surface" d="M61 27C82 23 102 35 105 53C108 72 98 93 81 100C63 106 44 101 32 88C20 75 22 55 33 42C40 33 51 29 61 27Z"/></clipPath></defs>
+<circle class="breathe field" cx="64" cy="64" r="63" fill="url(#air)"/>
+    <g class="breathe core"><g class="breathe roll" clip-path="url(#liquid)">
+      <rect x="5" y="5" width="118" height="118" fill="url(#gel)"/>
+      <g class="breathe shear">
+        <ellipse cx="48" cy="44" rx="38" ry="27" transform="rotate(-34 48 44)" fill="url(#hot)"/>
+        <ellipse cx="83" cy="85" rx="36" ry="31" fill="url(#cool)"/>
+        <ellipse cx="56" cy="88" rx="25" ry="20" fill="url(#hot)" opacity=".43"/>
+      </g>
+      <ellipse class="spec" cx="48" cy="45" rx="14" ry="8" fill="url(#hot)" opacity=".55"/>
+    </g></g>
+    <g opacity="0" class="comets"><circle class="satellite" cx="88" cy="105" r="1.15" fill="#b4faf0"/>
+      <g class="breathe comet-first"><path d="M86 17Q98 18 108 35Q104 35 102 32Q94 21 86 17Z" fill="url(#jet1)"/><circle cx="106" cy="34" r="2" fill="#d9fff3"/></g>
+      <g class="breathe comet-other"><path d="M32 110Q19 104 17 94Q19 91 21 95Q22 102 32 110Z" fill="url(#jet2)"/><circle cx="19" cy="94" r="2" fill="#d9fff3"/></g>
+    </g>
+</svg>

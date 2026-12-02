@@ -1,0 +1,8 @@
+{
+  "identifier": "pet-local",
+  "windows": ["ping"],
+  "permissions": [
+    "allow-ping-ready", "allow-resize-pet", "allow-close-pet",
+    "allow-arm-pet-lens", "allow-move-pet-lens", "allow-drop-pet-lens"
+  ]
+}

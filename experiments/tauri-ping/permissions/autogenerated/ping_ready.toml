@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-ping-ready"
+description = "Enables the ping_ready command without any pre-configured scope."
+commands.allow = ["ping_ready"]
+
+[[permission]]
+identifier = "deny-ping-ready"
+description = "Denies the ping_ready command without any pre-configured scope."
+commands.deny = ["ping_ready"]

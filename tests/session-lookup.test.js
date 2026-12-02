@@ -1,0 +1,32 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const os=require('node:os');
+const {createChatAdapter}=require('../src/chat-adapter');
+
+test('lookup reads only the requested canonical file, caches locations, and never caches stale history',async t=>{
+ const root=await fs.mkdtemp(path.join(os.tmpdir(),'pi-lookup-'));
+ const A='11111111-1111-4111-8111-111111111111',B='22222222-2222-4222-8222-222222222222';
+ const file=id=>path.join(root,`2026-11-12_${id}.jsonl`);
+ const body=(id,text)=>[JSON.stringify({type:'session',id,cwd:root,timestamp:new Date().toISOString()}),JSON.stringify({type:'message',id:'user',parentId:null,timestamp:new Date().toISOString(),message:{role:'user',content:text}})].join('\n')+'\n';
+ await fs.writeFile(file(A),body(A,'A'));await fs.writeFile(file(B),body(B,'B'));
+ const state={sessionId:A,sessionFile:file(A)};
+ const adapter=createChatAdapter({staticRoot:root,sessionsRoot:root,getWorkspace:()=>root,startPi:async()=>state,requestRpc:async command=>command.type==='get_state'?state:{},writeRpc:()=>true,subscribeRpc:()=>()=>{}});
+ const port=await adapter.listen();
+ const originalRead=fs.readFile,originalDir=fs.readdir;let reads=[],directories=0;
+ fs.readFile=async function(file,...args){reads.push(String(file));return originalRead.call(this,file,...args)};
+ fs.readdir=async function(...args){directories++;return originalDir.apply(this,args)};
+ t.after(async()=>{fs.readFile=originalRead;fs.readdir=originalDir;await adapter.close();await fs.rm(root,{recursive:true,force:true})});
+ await adapter.activate(A);reads=[];
+ const get=url=>fetch(`http://127.0.0.1:${port}${url}`);
+ assert.equal((await get(`/api/convos/${B}`)).status,200);
+ assert.deepEqual(reads,[file(B)],'never parse the unrelated current transcript');
+ reads=[];directories=0;
+ await fs.writeFile(file(B),body(B,'UPDATED_B'));
+ const messages=await (await get(`/api/messages/${B}`)).json();
+ assert.equal(messages[0].text,'UPDATED_B');assert.deepEqual(reads,[file(B)]);assert.equal(directories,0,'known ID avoids archive traversal');
+ await fs.unlink(file(B));assert.equal((await get(`/api/messages/${B}`)).status,404);
+ await fs.writeFile(path.join(root,'imported-custom.jsonl'),body(B,'IMPORTED'));
+ assert.equal((await (await get(`/api/messages/${B}`)).json())[0].text,'IMPORTED');
+});

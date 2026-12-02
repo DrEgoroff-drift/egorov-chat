@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>
+  .tails,.head{transform-box:view-box}.tails{transform-origin:32px 51px;animation:fan 2.8s ease-in-out infinite}.head{transform-origin:32px 47px;animation:tilt 3.7s ease-in-out infinite}.light{animation:spark 2.8s ease-in-out infinite}
+  @keyframes fan{50%{transform:scaleX(.8) rotate(6deg)}}@keyframes tilt{35%{transform:rotate(-7deg) translateY(-1px)}72%{transform:rotate(4deg)}}@keyframes spark{0%,100%{opacity:.32;transform:translate(0,3px)}48%{opacity:1;transform:translate(2px,-3px)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g class="tails"><path fill="#b6452b" d="M32 53Q4 45 6 18q17 3 26 32Q56 34 58 17q5 30-26 36Z"/><path fill="#eb7a3e" d="M33 53Q12 45 15 8q13 4 18 38Q36 14 49 8q6 32-16 45Z"/></g>
+<g class="head"><path fill="#ffb368" d="M17 23l10 7h10l10-7-2 20-13 14-13-14z"/><path fill="#fff1d8" d="M19 41q7 0 13 8 6-8 13-8L32 57z"/><path fill="#37261d" d="m23 39 5 2-5 1zm18 0-5 2 5 1zm-12 9h6l-3 4z"/></g>
+<path class="light" fill="#a8f6ec" d="m6 10 2 3 3 1-3 2-2 3-1-3-3-2 3-1z"/>
+</svg>

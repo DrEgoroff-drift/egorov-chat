@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Egorov Chat — Пиксель</title>
+
+<defs><linearGradient id="shell" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffc394"/><stop offset=".55" stop-color="#ff9c78"/><stop offset="1" stop-color="#da6859"/></linearGradient>
+    <radialGradient id="shade"><stop stop-color="#bd634c" stop-opacity=".46"/><stop offset="1" stop-color="#ed7e63" stop-opacity="0"/></radialGradient></defs>
+<ellipse class="breathe shadow" cx="64" cy="98" rx="34" ry="5" fill="url(#shade)"/>
+    <g class="breathe critter"><g transform="translate(64 66) scale(1.22) translate(-64 -66)" shape-rendering="geometricPrecision">
+      <path fill="#ffb491" class="ear-left" d="M43 43h5v5h5v11h-5V48h-5z"/><path fill="#ffb491" class="ear-right" d="M80 43h5v5h-5v11h-5V48h5z"/>
+      <path fill="url(#shell)" d="M48 54h32v5h6v6h5v15h-6v-8h-5v11H48V72h-5v8h-6V65h5v-6h6z"/>
+      <path d="M49 81h9v10h-6v-5h-3z" fill="#e77f68" class="foot left"/><path d="M70 81h9v5h-3v5h-6z" fill="#e77f68" class="foot right"/>
+      <path d="M50 57h28v2H50z" fill="#ffebbd" opacity=".55"/>
+      <path d="M61 74h6v3h-6z" fill="#88443f"/>
+      <g class="look"><path class="eyes" d="M51 63h6v8h-6zm20 0h6v8h-6z" fill="#30242e"/>
+      <path d="M49 74h6v2h-6zm24 0h6v2h-6z" fill="#ffe0b2" opacity=".56"/></g>
+    </g></g>
+    <g shape-rendering="geometricPrecision"><path class="dust" opacity="0" d="M29 84h4v4h-4zM34 91h3v3h-3zM94 88h4v4h-4zM88 94h3v3h-3z" fill="#f6ad8e"/>
+    <path class="ping" opacity="0" d="M93 31h3v4h4v3h-4v4h-3v-4h-4v-3h4z" fill="#ffe1a4"/></g>
+</svg>
