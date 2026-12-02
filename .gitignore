@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.log
+
+# сборки и артефакты проверок
+dist/
+coverage/
+.turbo/
+junit.xml
+*.tsbuildinfo
+
+# локальный корпоративный контекст (в публичный репозиторий не входит)
+resources/corporate-context/
+
+# локальные источники пакетов для сборки рантайма
+scripts/macos/sources.local.sh

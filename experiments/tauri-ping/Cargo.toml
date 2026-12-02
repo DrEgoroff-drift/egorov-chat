@@ -1,0 +1,16 @@
+[package]
+name = "egorov-shell-lab"
+version = "1.0.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["macos-private-api", "dynamic-acl"] }
+serde_json = "1"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["NSWindow", "NSView", "NSButton", "NSControl", "NSResponder"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]

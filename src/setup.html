@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Настройка Egorov Chat</title>
+<link rel="stylesheet" href="setup.css">
+<script src="setup-renderer.js" defer></script>
+</head>
+<body>
+<main>
+  <div class="heading"><img src="../assets/egorov-ai.png" alt="" width="55" height="55"><h1>Настройка Egorov Chat</h1></div>
+  <p>Терминал и чат используют один Pi: ключ, модели и диалоги общие.</p>
+  <section aria-label="Проверка Pi">
+    <strong id="state" role="status">Проверяю Pi…</strong>
+    <div id="install-step" hidden>
+      <p>Tsunami Pi, Node.js и расширение шлюза уже в установщике. Ничего скачивать не нужно.</p>
+      <button id="install" type="button">Установить Tsunami Pi</button>
+    </div>
+  </section>
+  <form id="credentials">
+    <label for="key">Ключ CLIProxyAPI</label>
+    <input id="key" type="password" placeholder="Вставьте ключ шлюза" autocomplete="off" spellcheck="false" maxlength="1024">
+    <button class="link" id="gateway" type="button">Открыть шлюз ↗</button>
+    <p id="hint">Ключ проверяется на шлюзе без запроса к модели и сохраняется только в настройках Pi на этом Mac.</p>
+    <p id="message" role="status" aria-live="polite"></p>
+    <footer><button id="close" type="button">Пропустить</button><button id="save" class="primary" type="submit" disabled>Сохранить и открыть чат</button></footer>
+  </form>
+</main>
+</body>
+</html>

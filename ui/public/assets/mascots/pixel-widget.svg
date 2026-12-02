@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Egorov Chat — Пиксель</title>
+<style>.critter{animation:hop 5.6s cubic-bezier(.45,0,.55,1) infinite}.foot,.eyes,.ear-left,.ear-right{transform-box:fill-box;transform-origin:center}.foot{animation:feet .7s ease-in-out infinite}.right{animation-delay:-.35s}.eyes{animation:blink 5.6s ease-in-out infinite}.look{animation:look 5.6s ease-in-out infinite}.ear-left{animation:twitch 5.6s ease-in-out infinite}.ear-right{animation:twitch 5.6s ease-in-out -1.8s infinite reverse}.dust{transform-box:fill-box;transform-origin:center;animation:dust 5.6s ease-out infinite}.shadow{animation:shadow 5.6s ease-in-out infinite}.ping{animation:ping 5.6s ease-in-out infinite}
+    @keyframes hop{0%,100%{transform:translate(-1px,0)}9%{transform:translate(-6px,3px) scale(1.075,.91)}22%{transform:translate(0,-17px) rotate(-9deg) scale(.96,1.08)}32%{transform:translate(7px,3px) rotate(5deg) scale(1.09,.91)}41%{transform:translate(5px,-4px) rotate(-2deg) scale(.98,1.04)}50%{transform:translate(3px,0)}63%{transform:translate(0,2px) scale(1.02,.96)}75%{transform:translate(-7px,-9px) rotate(8deg) scale(.97,1.06)}87%{transform:translate(-5px,2px) scale(1.04,.94)}95%{transform:translate(-2px,-1px)}}
+    @keyframes feet{0%,100%{transform:translate(0,1px) rotate(-3deg)}50%{transform:translate(.5px,-1.4px) rotate(7deg)}} @keyframes blink{0%,47%,52%,84%,90%,100%{transform:scaleY(1)}49.5%,87%{transform:scaleY(.2)}}
+    @keyframes look{0%,39%,100%{transform:none}14%{transform:translate(2px,-1px)}58%{transform:translate(-2.3px,.3px)}73%{transform:translate(-1.2px,-1.3px)}}
+    @keyframes twitch{0%,42%,83%,100%{transform:none}12%{transform:translateY(1px) rotate(13deg)}26%{transform:translateY(-1px) rotate(-9deg)}65%{transform:rotate(-10deg)}}
+    @keyframes dust{0%,27%,47%,100%{opacity:0;transform:translateY(-4px) scale(1.16)}29%{opacity:0;transform:translateY(3px) scale(.65)}35%{opacity:.66;transform:translateY(-1px) scale(.95)}}
+    @keyframes shadow{0%,100%{opacity:.75}22%{opacity:.42;transform:scaleX(.65)}32%{opacity:.88;transform:scaleX(1.11)}75%{opacity:.49;transform:scaleX(.78)}}
+    @keyframes ping{0%,56%,73%,100%{opacity:0;transform:translateY(-5px)}57%{opacity:0;transform:translateY(2px)}63%{opacity:.86;transform:translateY(-2px)}}
+  .breathe { transform-box: view-box; transform-origin: 64px 64px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><linearGradient id="shell" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffc394"/><stop offset=".55" stop-color="#ff9c78"/><stop offset="1" stop-color="#da6859"/></linearGradient>
+    <radialGradient id="shade"><stop stop-color="#bd634c" stop-opacity=".46"/><stop offset="1" stop-color="#ed7e63" stop-opacity="0"/></radialGradient></defs>
+<ellipse class="breathe shadow" cx="64" cy="98" rx="34" ry="5" fill="url(#shade)"/>
+    <g class="breathe critter"><g transform="translate(64 66) scale(1.22) translate(-64 -66)" shape-rendering="geometricPrecision">
+      <path fill="#ffb491" class="ear-left" d="M43 43h5v5h5v11h-5V48h-5z"/><path fill="#ffb491" class="ear-right" d="M80 43h5v5h-5v11h-5V48h5z"/>
+      <path fill="url(#shell)" d="M48 54h32v5h6v6h5v15h-6v-8h-5v11H48V72h-5v8h-6V65h5v-6h6z"/>
+      <path d="M49 81h9v10h-6v-5h-3z" fill="#e77f68" class="foot left"/><path d="M70 81h9v5h-3v5h-6z" fill="#e77f68" class="foot right"/>
+      <path d="M50 57h28v2H50z" fill="#ffebbd" opacity=".55"/>
+      <path d="M61 74h6v3h-6z" fill="#88443f"/>
+      <g class="look"><path class="eyes" d="M51 63h6v8h-6zm20 0h6v8h-6z" fill="#30242e"/>
+      <path d="M49 74h6v2h-6zm24 0h6v2h-6z" fill="#ffe0b2" opacity=".56"/></g>
+    </g></g>
+    <g shape-rendering="geometricPrecision"><path class="dust" opacity="0" d="M29 84h4v4h-4zM34 91h3v3h-3zM94 88h4v4h-4zM88 94h3v3h-3z" fill="#f6ad8e"/>
+    <path class="ping" opacity="0" d="M93 31h3v4h4v3h-4v4h-3v-4h-4v-3h4z" fill="#ffe1a4"/></g>
+</svg>

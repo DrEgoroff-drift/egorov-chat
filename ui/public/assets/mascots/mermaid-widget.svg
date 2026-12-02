@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Egorov Chat — Русалка</title>
+<defs>
+  <linearGradient id="tail" x1=".25" y1=".1" x2=".75" y2=".95" gradientUnits="objectBoundingBox"><stop stop-color="#58cfc4"/><stop offset=".5" stop-color="#1791a3"/><stop offset="1" stop-color="#0a4d61"/></linearGradient>
+  <linearGradient id="hair" x1=".2" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e08a58"/><stop offset="1" stop-color="#a8411f"/></linearGradient>
+  <linearGradient id="fin" x1=".1" y1="0" x2=".9" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#7fe3d8"/><stop offset="1" stop-color="#2bb0ab"/></linearGradient>
+</defs>
+<style>
+  .swimmer{transform-box:view-box;transform-origin:64px 64px;animation:float 4.2s ease-in-out infinite}
+  .tail{transform-box:view-box;transform-origin:64px 62px;animation:swish 2.6s ease-in-out infinite}
+  .fluke{transform-box:fill-box;transform-origin:center top;animation:kick 1.3s ease-in-out infinite}
+  .lock{transform-box:view-box;transform-origin:64px 34px;animation:sway 2.6s ease-in-out infinite}
+  .lock.right{animation-delay:-1.3s}
+  .blink{transform-box:fill-box;transform-origin:center;animation:blink 5.2s ease-in-out infinite}
+  .bubble{animation:rise 5.2s ease-in-out infinite}
+  .bubble.b2{animation-delay:-1.7s}
+  .bubble.b3{animation-delay:-3.1s}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  @keyframes float{0%,100%{transform:translateY(1.5px)}50%{transform:translateY(-2.5px)}}
+  @keyframes swish{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+  @keyframes kick{0%,100%{transform:scale(1,1) rotate(-4deg)}50%{transform:scale(1.04,.96) rotate(4deg)}}
+  @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+  @keyframes rise{0%{transform:translateY(6px);opacity:0}20%{opacity:.85}100%{transform:translateY(-22px);opacity:0}}
+</style>
+<g class="swimmer">
+  <g class="tail">
+    <g class="fluke">
+      <path d="M63 107c-6-3-13 1-16 9 7 2 13-1 17-6z" fill="url(#fin)"/>
+      <path d="M65 107c6-3 13 1 16 9-7 2-13-1-17-6z" fill="url(#fin)"/>
+      <path d="M64 104c-2-4-4-8-4-12 0-4 2-7 4-9 2 2 4 5 4 9 0 4-2 8-4 12z" fill="url(#fin)" opacity=".9"/>
+    </g>
+    <path d="M56 62c0 10 1 22 4 34 1 5 3 8 4 11 1-3 3-6 4-11 3-12 4-24 4-34z" fill="url(#tail)"/>
+  </g>
+  <path d="M56 62c0-6 4-9 8-9s8 3 8 9v4c0 4-4 6-8 6s-8-2-8-6z" fill="#f0bd95"/>
+  <circle cx="59.5" cy="60" r="4.2" fill="#ff8f74"/>
+  <circle cx="68.5" cy="60" r="4.2" fill="#ff8f74"/>
+  <g class="lock left">
+    <path d="M46 32c-2 10-1 22 2 30l6-3c-3-8-4-18-3-26z" fill="url(#hair)"/>
+  </g>
+  <g class="lock right">
+    <path d="M82 32c2 10 1 22-2 30l-6-3c3-8 4-18 3-26z" fill="url(#hair)"/>
+  </g>
+  <path d="M44 36c0-11 9-19 20-19s20 8 20 19c0 6-2 11-5 15l2 12-7-6-3 6-4-8-4 8-3-6-7 6 2-12c-3-4-5-9-5-15z" fill="url(#hair)"/>
+  <circle cx="64" cy="38" r="17" fill="#f0bd95"/>
+  <g class="blink">
+    <ellipse cx="57" cy="38" rx="3.1" ry="3.6" fill="#fffdf6"/>
+    <ellipse cx="71" cy="38" rx="3.1" ry="3.6" fill="#fffdf6"/>
+    <circle cx="57.4" cy="38.4" r="1.9" fill="#1f4a63"/>
+    <circle cx="71.4" cy="38.4" r="1.9" fill="#1f4a63"/>
+    <circle cx="56.6" cy="37.4" r=".7" fill="#fff"/>
+    <circle cx="70.6" cy="37.4" r=".7" fill="#fff"/>
+  </g>
+  <path d="M60.5 45.5c1.6 1.7 3.4 2.5 5.5 0" fill="none" stroke="#5a2f2b" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="52" cy="43" r="2.6" fill="#ef9c8c" opacity=".55"/>
+  <circle cx="76" cy="43" r="2.6" fill="#ef9c8c" opacity=".55"/>
+  <g class="bubble b1"><circle cx="30" cy="52" r="3" fill="#b7edff" opacity=".8"/></g>
+  <g class="bubble b2"><circle cx="24" cy="58" r="1.8" fill="#83caff" opacity=".8"/></g>
+  <g class="bubble b3"><circle cx="100" cy="50" r="2.2" fill="#b7edff" opacity=".7"/></g>
+</g>
+</svg>

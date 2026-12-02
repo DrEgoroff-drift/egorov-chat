@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>
+  .wing,.face{transform-box:view-box}.wing{transform-origin:32px 34px;animation:preen 2.9s ease-in-out infinite}.face{transform-origin:32px 30px;animation:look 4.2s ease-in-out infinite}.eyes{transform-origin:center;transform-box:fill-box;animation:blink 4.2s ease-in-out infinite}
+  @keyframes preen{30%{transform:scale(1.12,.82) translateY(-3px)}55%{transform:scale(1.01,1)}}@keyframes look{22%,40%{transform:rotate(-7deg) translateX(-1px)}65%,81%{transform:rotate(6deg) translateX(1px)}}@keyframes blink{0%,55%,65%,100%{transform:scaleY(1)}60%{transform:scaleY(.11)}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<path class="wing" d="M18 42Q3 40 5 22q10 14 18 12m23 8q15-2 13-20-10 14-18 12" fill="#26344f"/>
+<path fill="#536c88" d="M14 13l9 6h18l9-6-1 19c4 17-4 25-17 25S11 49 15 32z"/><ellipse cx="32" cy="46" rx="12" ry="9" fill="#9caaba"/>
+<g class="face"><path fill="#f6e5c4" d="M32 28c-9-12-23-4-18 6 4 10 12 11 18 5 6 6 14 5 18-5 5-10-9-18-18-6Z"/><g class="eyes"><circle cx="23" cy="31" r="5.5" fill="#efaa44"/><circle cx="41" cy="31" r="5.5" fill="#efaa44"/><circle cx="23" cy="31" r="3" fill="#30251e"/><circle cx="41" cy="31" r="3" fill="#30251e"/></g><path fill="#e1a247" d="m28 35 4-2 4 2-4 5z"/></g>
+</svg>

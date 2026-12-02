@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-test-pet-shortcut"
+description = "Enables the test_pet_shortcut command without any pre-configured scope."
+commands.allow = ["test_pet_shortcut"]
+
+[[permission]]
+identifier = "deny-test-pet-shortcut"
+description = "Denies the test_pet_shortcut command without any pre-configured scope."
+commands.deny = ["test_pet_shortcut"]

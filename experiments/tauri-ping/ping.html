@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Питомец · Egorov Chat</title>
+<style>
+*{box-sizing:border-box}
+html,body{background:transparent;margin:0;width:100%;height:100%;overflow:hidden}
+button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid #a4dec9;outline-offset:-2px}
+[hidden],#status:empty{display:none!important}
+#pet{position:absolute;inset:0;width:100%;height:100%;padding:0;cursor:grab;touch-action:none;user-select:none}
+#pet:active{cursor:grabbing}#pet[data-capture]{cursor:crosshair}
+#pet:focus-visible{border-radius:16px}
+canvas,#poster{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#menu{position:absolute;z-index:2;top:8px;left:50%;transform:translateX(-50%);width:min(166px,calc(100% - 16px));max-height:calc(100% - 16px);display:flex;flex-direction:column;gap:2px;padding:4px;overflow:hidden;border:1px solid #52635f;border-radius:9px;background:#202927;color:#e4ede9;box-shadow:0 4px 14px #0006;font:11px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;user-select:none}
+#menu header{flex:none;display:flex;align-items:center;gap:4px;padding:0 2px 3px 5px;border-bottom:1px solid #374641}
+#menu-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+#menu button{border-radius:4px}#menu button:hover{background:#364740}
+#back,#dismiss{width:22px;height:22px;padding:0;color:#b7c4bf;font-size:14px}
+#actions,#trick-list{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.action,#trick-list button{display:flex;align-items:center;gap:5px;width:100%;min-height:23px;text-align:left;padding:3px 6px;overflow-wrap:anywhere}
+.action i{margin-inline-start:auto;color:#abc2b8;font-style:normal}
+#status{position:absolute;z-index:1;bottom:6px;left:8px;right:8px;margin:0;color:#e4ede9;background:#202927;border:1px solid #52635f;border-radius:6px;font:11px/1.35 system-ui;padding:4px 6px;pointer-events:none}
+</style>
+<button id="pet" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" aria-label="Меню питомца"><canvas aria-hidden="true"></canvas><img id="poster" src="ping-poster.png" alt="" draggable="false" hidden></button>
+<section id="menu" role="dialog" aria-labelledby="menu-title" hidden>
+  <header><button id="back" type="button" aria-label="Назад" hidden>‹</button><strong id="menu-title">Питомец</strong><button id="dismiss" type="button" aria-label="Закрыть меню">×</button></header>
+  <div id="actions">
+    <button class="action" id="tricks" type="button">Трюки <i aria-hidden="true">›</i></button>
+    <button class="action" id="tail" type="button" hidden>Снимок окна</button>
+    <button class="action" id="size" type="button">Уменьшить</button>
+    <button class="action" id="close" type="button" aria-label="Вернуть питомца в чат">Вернуть в чат</button>
+  </div>
+  <div id="trick-list" hidden></div>
+</section>
+<p id="status" role="status"></p><script src="pet.js"></script></html>

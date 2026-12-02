@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+<title id="title">Egorov Chat — Дельфин</title>
+<style>.swimmer{animation:swim 6.4s cubic-bezier(.41,0,.56,1) infinite}.tail,.fin{transform-box:view-box}.tail{transform-origin:41px 73px;animation:tail .8s ease-in-out infinite}.fin{transform-origin:71px 64px;animation:fin 1.6s ease-in-out infinite}.wake,.splashes{transform-box:fill-box;transform-origin:center}.wake{animation:wake 6.4s ease-in-out infinite}.splashes{animation:splash 6.4s ease-out infinite}.bubbles{animation:bubbles 6.4s ease-in-out infinite}.bubble{animation:bob 1.6s ease-in-out infinite}.bubble:nth-child(2){animation-delay:-.41s}.bubble:nth-child(3){animation-delay:-.83s}.blink{transform-box:fill-box;transform-origin:center;animation:blink 6.4s ease-in-out infinite}
+    @keyframes swim{0%,100%{transform:translate(-7px,3px) rotate(4deg)}16%{transform:translate(-10px,7px) rotate(-8deg) scale(.965,1.02)}36%{transform:translate(1px,-13px) rotate(-17deg) scale(1.04,.99)}50%{transform:translate(7px,-13px) rotate(8deg)}65%{transform:translate(8px,6px) rotate(18deg) scale(.97,.97)}78%{transform:translate(3px,9px) rotate(5deg)}91%{transform:translate(-4px,3px) rotate(-3deg) scale(1.02,1.03)}}
+    @keyframes tail{0%,100%{transform:rotate(7deg)}51%{transform:rotate(-24deg) scaleY(1.08)}} @keyframes fin{50%{transform:rotate(23deg) scaleX(.89)}}
+    @keyframes wake{0%,100%{opacity:.31;transform:translateX(2px) scaleX(.94)}29%{opacity:.59;transform:translateX(-5px) scaleX(1.07)}52%{opacity:.4;transform:translateX(1px) scaleX(1.01)}78%{opacity:.78;transform:translateX(4px) scaleX(1.18)}}
+    @keyframes splash{0%,19%,51%,68%,100%{opacity:0;transform:translate(3px,4px) scale(.6)}26%{opacity:.83}44%{opacity:0;transform:translate(-15px,-16px) scale(1.3)}72%{opacity:.56;transform:translate(10px,-5px) scale(.86)}88%{opacity:0;transform:translate(-5px,-12px) scale(1.17)}}
+    @keyframes bubbles{0%,36%,100%{opacity:0;transform:translate(-5px,8px)}45%{opacity:.76}67%,85%{opacity:0;transform:translate(9px,-9px)}}
+    @keyframes bob{50%{transform:translateY(-3px)}} @keyframes blink{0%,41%,46%,80%,86%,100%{transform:none}43.5%,83%{transform:scaleY(.19)}}
+  .breathe { transform-box: view-box; transform-origin: 64px 64px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><linearGradient id="skin" x1=".2" y1="0" x2=".6" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#cff1ff"/><stop offset=".38" stop-color="#7ccaf7"/><stop offset=".72" stop-color="#6898ed"/><stop offset="1" stop-color="#5866d8"/></linearGradient>
+    <linearGradient id="belly" x1=".2" y1="0" x2=".65" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e8faff"/><stop offset="1" stop-color="#96c5ff"/></linearGradient>
+    <linearGradient id="foam" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#68aafb" stop-opacity="0"/><stop offset=".5" stop-color="#98dbff"/><stop offset="1" stop-color="#90d2ff" stop-opacity="0"/></linearGradient></defs>
+<g opacity=".44" class="wake" fill="url(#foam)"><path d="M19 88Q37 80 55 86T110 83Q91 94 69 90T19 88Z"/><path d="M34 97Q49 94 62 96T99 93Q82 102 66 99T34 97Z" opacity=".58"/></g>
+    <g class="breathe swimmer"><g transform="translate(64 57) scale(1.03) translate(-64 -57)">
+      <path d="M38 77c-7 1-13-1-17-6 7-2 13-2 17 0-2-5-1-9 3-13 3 4 4 9 3 13z" fill="#67a7f6" class="tail"/>
+      <path d="M32 76c7-4 10-9 14-16 4-8 10-14 18-17-2-5-6-9-10-12 9 0 17 3 22 10 10 0 18 5 22 12l7 2c4 1 4 4 0 6l-10 1c-5 6-14 8-23 7-15-2-20 12-36 11-4 0-5-2-4-4z" fill="url(#skin)"/>
+      <path d="M45 76c15-6 19-18 34-17 6 1 12 1 17-1l10-1c2 1 1 3-1 4l-10 1c-5 6-14 8-23 7-14-1-20 11-33 11z" fill="url(#belly)"/>
+      <path class="fin" d="M69 62c2 4-1 9-5 14 8-1 14-5 17-11" fill="#678ee5"/>
+      <path d="M51 57c5-6 12-10 21-12-6 4-13 7-18 12-1 1-2 1-3 0z" fill="#c1edff" opacity=".57"/>
+      <g class="blink"><ellipse cx="88" cy="52" rx="2.4" ry="2.5" fill="#182c52"/><circle cx="88.7" cy="51.3" r=".7" fill="#fff"/></g>
+      <path d="M90 59q2.5 1.7 5 .1" fill="none" stroke="#396497" stroke-width="1" stroke-linecap="round"/>
+    </g></g>
+    <g class="splashes" opacity="0"><circle class="drop" cx="31" cy="76" r="2.9" fill="#b4e7ff"/><circle class="drop" cx="38" cy="79" r="1.6" fill="#84bfff"/><circle class="drop" cx="23" cy="82" r="1.1" fill="#b4e7ff"/><circle class="drop" cx="43" cy="77" r="1.4" fill="#84bfff"/></g>
+    <g class="bubbles" opacity="0"><circle class="bubble" cx="93" cy="36" r="2.5" fill="#b7edff"/><circle class="bubble" cx="102" cy="40" r="1.5" fill="#83caff"/><circle class="bubble" cx="99" cy="31" r="1" fill="#b7edff"/></g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+ <defs>
+  <clipPath id="tile"><rect x="64" y="54" width="896" height="896" rx="208"/></clipPath>
+  <linearGradient id="shell" x1=".15" y1="0" x2=".85" y2="1"><stop stop-color="#344b48"/><stop offset=".42" stop-color="#172c2a"/><stop offset="1" stop-color="#081716"/></linearGradient>
+  <linearGradient id="mint" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e2fff2"/><stop offset=".4" stop-color="#9cf5d3"/><stop offset="1" stop-color="#3bbaa5"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ccfff1" stop-opacity=".42"/><stop offset=".55" stop-color="#6ed5bf" stop-opacity=".06"/><stop offset="1" stop-color="#86e5cf" stop-opacity=".18"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#70dfba" stop-opacity=".19"/><stop offset="1" stop-color="#70dfba" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="16" stdDeviation="15" flood-color="#000e0c" flood-opacity=".3"/></filter>
+  <filter id="letter" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#000e0c" flood-opacity=".4"/></filter>
+ </defs>
+ <rect x="64" y="54" width="896" height="896" rx="208" fill="url(#shell)" filter="url(#shadow)"/>
+ <rect x="69" y="59" width="886" height="886" rx="203" fill="none" stroke="url(#edge)" stroke-width="3"/>
+ <ellipse cx="397" cy="340" rx="420" ry="360" fill="url(#glow)" clip-path="url(#tile)"/>
+ <g fill="url(#mint)" filter="url(#letter)">
+  <path d="M291 292 Q291 272 311 272 H697 Q717 272 717 292 V352 Q717 372 697 372 H311 Q291 372 291 352Z"/>
+  <path d="M291 456 Q291 436 311 436 H611 Q631 436 631 456 V516 Q631 536 611 536 H311 Q291 536 291 516Z"/>
+  <path d="M291 620 Q291 600 311 600 H697 Q717 600 717 620 V680 Q717 700 697 700 H311 Q291 700 291 680Z"/>
+ </g>
+ <path d="M736 420 C741 467 751 477 798 482 C751 487 741 497 736 544 C731 497 721 487 674 482 C721 477 731 467 736 420Z" fill="#b9ffe2"/>
+ <circle cx="365" cy="798" r="5" fill="#a6e6cb" fill-opacity=".5"/><path d="M390 798H633" stroke="#a6e6cb" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+</svg>

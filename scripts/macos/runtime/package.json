@@ -1,0 +1,16 @@
+{
+  "name": "egorov-bundled-pi-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@ast-grep/cli": "0.51.3",
+    "@colbymchenry/codegraph": "1.6.3",
+    "@earendil-works/pi-coding-agent": "1.7.0",
+    "@ff-labs/pi-fff": "0.11.0",
+    "@upstash/context7-pi": "0.2.0",
+    "@vscode/ripgrep": "1.18.0",
+    "pi-subagents": "0.90.0",
+    "pi-web-access": "0.48.0",
+    "pi-zentui": "0.34.0"
+  }
+}

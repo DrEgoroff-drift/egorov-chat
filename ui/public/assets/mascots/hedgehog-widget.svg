@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>
+ .hog,.face{transform-box:view-box}.hog{transform-origin:32px 47px;animation:waddle 3.1s ease-in-out infinite}.face{transform-origin:32px 42px;animation:peek 3.1s ease-in-out infinite}.nose{transform-box:fill-box;transform-origin:center;animation:sniff 3.1s linear infinite}
+ @keyframes waddle{20%{transform:translate(-2px,-1px) rotate(-7deg)}62%{transform:translate(2px,-1px) rotate(7deg)}}@keyframes peek{40%{transform:translateY(3px) scale(.87)}70%{transform:translateY(-1px) scale(1.06)}}@keyframes sniff{71%,83%{transform:scaleY(.7) translateY(-1px)}77%,90%{transform:scale(1.14)}}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<g class="hog"><path fill="#735143" d="m4 45 6-9-5-9 10 1-1-10 10 4 3-11 7 8 8-9 3 11 10-4-2 10 8 3-6 7 4 7c-3 10-14 14-27 14S7 54 4 45Z"/><path fill="#c19570" d="m10 32 9 4 1-9 7 5 4-9 6 9 7-7 1 10 8-2-7 8H17z"/>
+<g class="face"><ellipse fill="#e7c49c" cx="32" cy="43" rx="16" ry="14"/><circle cx="24" cy="39" r="3" fill="#33271e"/><circle cx="40" cy="39" r="3" fill="#33271e"/><ellipse class="nose" cx="32" cy="46" rx="4.5" ry="3.4" fill="#33271e"/><path d="m28 50 4 2 4-2" fill="none" stroke="#714d40" stroke-width="1.6" stroke-linecap="round"/></g></g>
+</svg>
