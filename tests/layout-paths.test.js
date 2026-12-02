@@ -28,6 +28,8 @@ function specs(file) {
 }
 
 function resolves(file, spec) {
+  // node_modules ставится пакетным менеджером, а не лежит в репозитории.
+  if (spec.includes('node_modules')) return true;
   const base = path.resolve(root, path.dirname(file), spec);
   const candidates = [base, `${base}.js`, `${base}.jsx`, `${base}.json`, `${base}.cjs`, `${base}.mjs`, `${base}.ts`, path.join(base, 'index.js')];
   return candidates.some(candidate => fs.existsSync(candidate));

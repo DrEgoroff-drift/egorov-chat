@@ -15,13 +15,38 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      # Тестам нужен только Node: Electron и пакеты фронтенда здесь не используются.
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            ui/package-lock.json
+      # Часть тестов импортирует three из ui/node_modules, поэтому зависимости ставятся и здесь.
+      - run: npm ci
+      - run: npm --prefix ui ci
       - run: node --test tests/*.test.js
 
   frontend:
-    name: frontend build and Electron smoke
+    name: frontend build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            ui/package-lock.json
+      - run: npm ci
+      - run: npm --prefix ui ci
+      - run: npm run build
+
+  smoke:
+    # Полный Electron-сценарий требует живой macOS-сессии и окна, поэтому запускается вручную.
+    name: Electron smoke (manual)
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
